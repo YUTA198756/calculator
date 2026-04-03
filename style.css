@@ -9,11 +9,13 @@
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; /* システムフォントを優先 */
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* なめらかなグラデーション背景 */
-    min-height: 100vh; /* 画面の高さいっぱいに表示 */
+    min-height: 100vh;
+    min-height: -webkit-fill-available; /* iPhoneのSafariでアドレスバー分の高さを正しく計算 */
     display: flex; /* 中央揃えのためにFlexboxを使用 */
     justify-content: center;
     align-items: center;
-    padding: 20px; /* スマホでも余白を持たせる */
+    /* iPhoneのノッチ・ホームバー（セーフエリア）分の余白を自動追加 */
+    padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
 }
 
 /* 電卓本体のスタイル */

@@ -8,11 +8,25 @@
     <meta charset="UTF-8">
     <!-- 文字コードをUTF-8に設定。日本語など多言語対応 -->
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- モバイル対応。画面幅に合わせて表示を調整 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- モバイル対応。viewport-fit=coverでiPhoneのノッチ領域まで使用 -->
 
     <title>電卓アプリ</title>
     <!-- ブラウザのタブに表示されるタイトル -->
+
+    <!-- PWA: Webアプリマニフェスト -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- iPhone/iPad ホーム画面追加時のアイコン -->
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+    <!-- iPhoneでスタンドアロンアプリとして動作させる -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="電卓">
+
+    <!-- テーマカラー（ブラウザのアドレスバーの色） -->
+    <meta name="theme-color" content="#667eea">
 
     <link rel="stylesheet" href="style.css">
     <!-- 外部スタイルシート（CSS）を読み込む -->
@@ -85,5 +99,12 @@
 
     <script src="script.js"></script>
     <!-- JavaScriptファイルの読み込み（電卓の動作処理） -->
+
+    <!-- Service Worker登録（PWAオフライン対応） -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js');
+        }
+    </script>
 </body>
 </html>
